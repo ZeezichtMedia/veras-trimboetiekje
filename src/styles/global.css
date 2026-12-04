@@ -10,6 +10,8 @@
   --color-nude: #E2BFA9;
   --color-rose: #C99B82;
   --color-rose-dark: #B58569;
+  /* Donkerdere rose voor tekst: haalt 5,4:1 op crème en 4,6:1 op beige */
+  --color-rose-ink: #8A5A43;
   --color-bark: #2D2419;
   --color-bark-soft: #5A4F44;
   --color-bark-mute: #8E8377;
@@ -84,7 +86,8 @@
     padding: 0.85rem 1.6rem;
     border-radius: var(--radius-pill);
     background-color: var(--color-rose);
-    color: var(--color-cream);
+    /* Donkere tekst op de rose knop: 6,2:1 (crème haalde maar 2,3:1) */
+    color: var(--color-bark);
     font-weight: 500;
     font-size: 0.95rem;
     letter-spacing: 0.01em;
@@ -123,7 +126,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--color-rose);
+    color: var(--color-rose-ink);
     font-weight: 500;
   }
 
@@ -149,7 +152,7 @@
     --header-h: 6.75rem;
   }
 }
-main > section:first-child::before {
+main > section:first-of-type::before {
   content: "";
   display: block;
   height: var(--header-h);

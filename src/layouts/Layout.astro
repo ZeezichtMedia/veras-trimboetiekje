@@ -83,6 +83,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
       data-outline="shadow"
     ></div>
     <script is:inline src="https://static-widget.salonized.com/loader.js"></script>
+    <script is:inline>
+      // De Salonized-widget zet zijn iframes zonder title neer; een schermlezer
+      // weet dan niet wat erin staat. Geef ze een naam zodra ze verschijnen.
+      (() => {
+        const geefTitel = () =>
+          document.querySelectorAll('iframe[src*="salonized"]:not([title])').forEach((f) => {
+            f.title = "Online afspraak maken bij Vera's Trimboetiekje";
+          });
+        geefTitel();
+        new MutationObserver(geefTitel).observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
 
     <script>
       // Reveal-on-scroll. Veiligheidsnet: als IntersectionObserver onverwacht
